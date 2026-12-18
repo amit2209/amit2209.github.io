@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogTracks, type BlogCategory } from '../../data/site';
+import {
+  categoryLabel,
+  filterByCategory,
+  formatDate,
+  getPublishedPosts,
+  readingTime,
+} from '../../utils/blog';
+
+const allPosts = await getPublishedPosts();
+
+const postsByTrack = Object.fromEntries(
+  blogTracks.map((track) => [track.id, filterByCategory(allPosts, track.id)]),
+) as Record<BlogCategory, typeof allPosts>;
+---
+
+<BaseLayout
+  title="Blog"
+  description="Engineering blog by Amit Verma — Abductions (reasoning & mental models) and Golang Niche Findings."
+>
+  <div class="container section" style="padding-top:2rem;">
+    <div class="section__head">
+      <p class="eyebrow">Engineering notes</p>
+      <h1 style="font-size:clamp(2rem,4vw,2.8rem);margin-bottom:0.4rem;">Blog</h1>
+      <p>
+        Two tracks: abductive explorations and Go niche findings from control-plane and microservices work.
+        Filter by category, or subscribe via <a href="/rss.xml">RSS</a>.
+      </p>
+    </div>
+
+    <div class="filter-bar" role="navigation" aria-label="Blog categories">
+      <a class="filter-chip is-active" href="/blog/" data-filter="all">All</a>
+      {
+        blogTracks.map((track) => (
+          <a class="filter-chip" href={`/blog/?category=${track.id}`} data-filter={track.id}>
+            {track.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div id="blog-tracks" class="track-grid" style="margin-top:0.5rem;" hidden={allPosts.length > 0}>
+      {
+        blogTracks.map((track) => (
+          <section class="track-panel" data-track={track.id} aria-labelledby={`track-${track.id}`}>
+            <h2 id={`track-${track.id}`}>{track.label}</h2>
+            <p>{track.description}</p>
+            <div class="empty-state">
+              First posts coming soon. Draft template and image workflow are documented in the repository README.
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <div id="blog-empty-filtered" class="empty-state" hidden>
+      <p style="margin:0;">
+        No published posts in <strong id="blog-empty-label"></strong> yet — first posts coming soon.
+      </p>
+    </div>
+
+    {
+      allPosts.length > 0 && (
+        <div id="blog-posts" class="post-list">
+          {allPosts.map((post) => (
+            <a class="post-card" href={`/blog/${post.id}/`} data-category={post.data.category}>
+              <div class="post-meta">
+                <span class="tag">{categoryLabel(post.data.category)}</span>
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                <span>{readingTime(post.body ?? '')}</span>
+              </div>
+              <h2>{post.data.title}</h2>
+              <p style="margin:0;color:var(--ink-muted);">{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      allPosts.length > 0 && (
+        <div id="blog-track-summaries" class="track-grid" style="margin-top:2.5rem;">
+          {blogTracks.map((track) => (
+            <section class="track-panel" data-track={track.id}>
+              <h2>{track.label}</h2>
+              <p>{track.description}</p>
+              {postsByTrack[track.id].length === 0 ? (
+                <div class="empty-state">First posts coming soon.</div>
+              ) : (
+                <ul style="margin:0;padding-left:1.1rem;">
+                  {postsByTrack[track.id].slice(0, 3).map((post) => (
+                    <li style="margin-top:0.35rem;">
+                      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const labels: Record<string, string> = {
+    abductions: 'Abductions',
+    golang: 'Golang Niche Findings',
+  };
+
+  function applyFilter() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get('category');
+    const category = raw === 'abductions' || raw === 'golang' ? raw : 'all';
+
+    document.querySelectorAll<HTMLAnchorElement>('.filter-chip').forEach((chip) => {
+      chip.classList.toggle('is-active', chip.dataset.filter === category);
+    });
+
+    const tracks = document.getElementById('blog-tracks');
+    const summaries = document.getElementById('blog-track-summaries');
+    const posts = document.getElementById('blog-posts');
+    const emptyFiltered = document.getElementById('blog-empty-filtered');
+    const emptyLabel = document.getElementById('blog-empty-label');
+
+    const hasPosts = Boolean(posts);
+
+    if (!hasPosts) {
+      // Empty blog: show both tracks on "all", or a single filtered empty state
+      if (tracks) tracks.hidden = category !== 'all';
+      if (emptyFiltered) {
+        emptyFiltered.hidden = category === 'all';
+        if (emptyLabel && category !== 'all') emptyLabel.textContent = labels[category] ?? category;
+      }
+      return;
+    }
+
+    if (summaries) summaries.hidden = category !== 'all';
+
+    let visible = 0;
+    posts?.querySelectorAll<HTMLElement>('.post-card').forEach((card) => {
+      const show = category === 'all' || card.dataset.category === category;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (emptyFiltered) {
+      emptyFiltered.hidden = visible > 0;
+      if (emptyLabel && category !== 'all') emptyLabel.textContent = labels[category] ?? category;
+    }
+  }
+
+  applyFilter();
+  window.addEventListener('popstate', applyFilter);
+</script>

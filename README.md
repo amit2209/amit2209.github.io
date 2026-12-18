@@ -1,2 +1,113 @@
 # amit2209.github.io
-my own website
+
+Personal website and engineering blog for **Amit Verma** — Lead Software Engineer.
+
+Live site: [https://amit2209.github.io/](https://amit2209.github.io/)
+
+Built with [Astro](https://astro.build) (static Markdown/MDX, Shiki syntax highlighting, RSS) and deployed to GitHub Pages via Actions.
+
+## One-time GitHub Pages setup
+
+1. Open the repository on GitHub → **Settings** → **Pages**.
+2. Under **Build and deployment** → **Source**, choose **GitHub Actions** (not “Deploy from a branch”).
+3. Push to `main` (or run the **Deploy to GitHub Pages** workflow manually). The workflow in `.github/workflows/deploy.yml` builds the site and publishes the `dist/` artifact.
+
+After the first successful run, the site is available at `https://amit2209.github.io/`.
+
+## Local development
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # production build → dist/
+npm run preview  # preview the production build
+```
+
+Requires Node.js 22+.
+
+## Site map
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Home — intro, highlights, quick links |
+| `/resume` | Full resume (print / save PDF) |
+| `/blog` | Blog index with category filters |
+| `/blog/<slug>/` | Individual posts |
+| `/rss.xml` | RSS feed of published posts |
+
+### Blog tracks
+
+- **Abductions** (`category: abductions`) — abductive reasoning, mental models, domain/idea explorations
+- **Golang Niche Findings** (`category: golang`) — Go internals, concurrency, packages, control-plane engineering
+
+Filter on the blog page with `/blog/?category=abductions` or `/blog/?category=golang` (client-side filters work on the static GitHub Pages build).
+
+## Adding a blog post
+
+1. **Copy a draft template** from `src/content/drafts/` into `src/content/blog/`:
+
+   ```bash
+   cp src/content/drafts/example-golang-niche-finding.md \
+      src/content/blog/sync-pool-gc-pressure.md
+   ```
+
+2. **Edit frontmatter** (required fields):
+
+   ```yaml
+   ---
+   title: "Your post title"
+   description: "One-sentence summary for listings and RSS."
+   pubDate: 2026-03-01
+   category: golang          # or: abductions
+   tags: [concurrency, runtime]
+   draft: false              # must be false (or omitted) to publish
+   heroImage: /images/blog/sync-pool-gc-pressure/hero.png   # optional
+   heroImageAlt: "Short caption for the hero image"         # optional
+   ---
+   ```
+
+3. **Write the body** in Markdown or MDX. Fenced code blocks get Shiki highlighting:
+
+   ````markdown
+   ```go
+   package main
+
+   func main() { println("hello") }
+   ```
+   ````
+
+4. **Add images** under `public/images/blog/<slug>/` and reference them with a root-absolute path:
+
+   ```markdown
+   ![Architecture sketch](/images/blog/sync-pool-gc-pressure/diagram.png)
+
+   *Figure: request path through the QoS worker pool.*
+   ```
+
+   Hero images can also be set via `heroImage` / `heroImageAlt` in frontmatter (files still live in `public/`).
+
+5. **Commit and push to `main`**. Actions builds and deploys. Drafts with `draft: true` (or files left in `src/content/drafts/`) are **not** published, listed, or included in RSS.
+
+### Frontmatter reference
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `title` | string | Required |
+| `description` | string | Required — used in cards, meta, RSS |
+| `pubDate` | date | Required |
+| `updatedDate` | date | Optional |
+| `category` | `abductions` \| `golang` | Required — primary track |
+| `tags` | string[] | Optional |
+| `draft` | boolean | Default `false`; `true` excludes from site |
+| `heroImage` | string | Optional path under `public/` |
+| `heroImageAlt` | string | Optional |
+
+Schema: `src/content.config.ts`.
+
+## Privacy
+
+The public resume and contact sections intentionally **omit** a personal phone number. Contact via email or the linked profiles.
+
+## Resume source
+
+Career content is mirrored from the resume source of truth used for this site build (`Amit_Verma_Resume_9plus`). Update `src/data/resume.ts` when the resume changes.

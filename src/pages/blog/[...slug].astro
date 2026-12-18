@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryLabel, formatDate, readingTime } from '../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingTime(post.body ?? '');
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} ogType="article">
+  <article class="container section" style="padding-top:2rem;">
+    <p class="eyebrow">
+      <a href={`/blog?category=${post.data.category}`}>{categoryLabel(post.data.category)}</a>
+    </p>
+    <h1 style="font-size:clamp(2rem,4.5vw,3rem);max-width:18ch;">{post.data.title}</h1>
+    <div class="post-meta" style="margin-bottom:1.5rem;">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      {
+        post.data.updatedDate && (
+          <span>Updated {formatDate(post.data.updatedDate)}</span>
+        )
+      }
+      <span>{minutes}</span>
+      {
+        post.data.tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))
+      }
+    </div>
+
+    {
+      post.data.heroImage && (
+        <figure class="figure">
+          <img src={post.data.heroImage} alt={post.data.heroImageAlt ?? ''} loading="eager" />
+          {post.data.heroImageAlt && <figcaption>{post.data.heroImageAlt}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <p style="margin-top:2.5rem;">
+      <a href="/blog">← Back to blog</a>
+    </p>
+  </article>
+</BaseLayout>
