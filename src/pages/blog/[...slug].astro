@@ -50,6 +50,18 @@ const minutes = readingTime(post.body ?? '');
       <Content />
     </div>
 
+    {
+      post.data.canonicalUrl && (
+        <p class="post-origin">
+          Originally published on{' '}
+          <a href={post.data.canonicalUrl} rel="noopener noreferrer">
+            Medium
+          </a>
+          .
+        </p>
+      )
+    }
+
     <p style="margin-top:2.5rem;">
       <a href="/blog">← Back to blog</a>
     </p>

@@ -63,6 +63,7 @@ Filter on the blog page with `/blog/?category=abductions` or `/blog/?category=go
    draft: false              # must be false (or omitted) to publish
    heroImage: /images/blog/sync-pool-gc-pressure/hero.png   # optional
    heroImageAlt: "Short caption for the hero image"         # optional
+   canonicalUrl: https://medium.com/@you/post-slug          # optional (Medium / original)
    ---
    ```
 
@@ -101,6 +102,7 @@ Filter on the blog page with `/blog/?category=abductions` or `/blog/?category=go
 | `draft` | boolean | Default `false`; `true` excludes from site |
 | `heroImage` | string | Optional path under `public/` |
 | `heroImageAlt` | string | Optional |
+| `canonicalUrl` | URL string | Optional original URL (shown as Medium attribution) |
 
 Schema: `src/content.config.ts`.
 

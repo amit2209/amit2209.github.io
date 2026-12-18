@@ -543,6 +543,14 @@ html[data-theme='dark'] .astro-code {
   gap: 1rem;
 }
 
+/* Author display rules beat the UA [hidden] stylesheet; keep hidden panels gone */
+.track-grid[hidden],
+.post-list[hidden],
+.post-card[hidden],
+.empty-state[hidden] {
+  display: none !important;
+}
+
 .track-panel {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -671,6 +679,17 @@ html[data-theme='dark'] .astro-code {
   padding: 0.2rem 0 0.2rem 1rem;
   border-left: 3px solid var(--accent);
   color: var(--ink-muted);
+}
+
+.prose a {
+  overflow-wrap: anywhere;
+}
+
+.post-origin {
+  margin-top: 2rem;
+  max-width: 46rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
 }
 
 .figure {

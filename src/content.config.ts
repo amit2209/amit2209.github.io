@@ -16,6 +16,8 @@ const blog = defineCollection({
     /** Path under /public, e.g. /images/blog/my-post/hero.png */
     heroImage: z.string().optional(),
     heroImageAlt: z.string().optional(),
+    /** Original publication URL (e.g. Medium) for attribution / syndication */
+    canonicalUrl: z.string().url().optional(),
   }),
 });
 
