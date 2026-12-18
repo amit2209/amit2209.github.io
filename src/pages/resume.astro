@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resume } from '../data/resume';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Resume"
+  description={`Full resume for ${resume.name} — Lead Software Engineer in broadband access networks and Go microservices.`}
+>
+  <div class="container">
+    <div class="resume-toolbar">
+      <div>
+        <p class="eyebrow">Curriculum vitae</p>
+        <h1 style="margin:0;font-size:clamp(1.8rem,4vw,2.4rem);">Resume</h1>
+        <p style="margin:0.35rem 0 0;color:var(--ink-muted);max-width:36rem;">
+          Complete professional profile. Use Print / Save PDF for a clean export — phone number omitted for privacy.
+        </p>
+      </div>
+      <button type="button" class="btn btn--primary" id="print-resume">Print / Save PDF</button>
+    </div>
+
+    <article class="resume-doc" itemscope itemtype="https://schema.org/Person">
+      <header class="resume-doc__header">
+        <h1 itemprop="name">{resume.name}</h1>
+        <p itemprop="jobTitle">{resume.headline}</p>
+        <div class="resume-contacts">
+          <span itemprop="addressLocality">{resume.location}</span>
+          <a href={`mailto:${resume.email}`} itemprop="email">{resume.email}</a>
+          <a href={resume.linkedin} rel="noopener noreferrer" target="_blank" itemprop="sameAs">
+            {resume.linkedinDisplay}
+          </a>
+          <a href={site.links.github} rel="noopener noreferrer" target="_blank">github.com/amit2209</a>
+        </div>
+      </header>
+
+      <section class="resume-section" aria-labelledby="summary-h">
+        <h2 id="summary-h">Professional Summary</h2>
+        <p itemprop="description">{resume.summary}</p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="experience-h">
+        <h2 id="experience-h">Professional Experience</h2>
+        {
+          resume.experience.map((job) => (
+            <div class="job">
+              <div class="job__top">
+                <strong>
+                  {job.role} | {job.company}
+                </strong>
+                <span class="job__period">{job.period}</span>
+              </div>
+              <p class="job__focus">{job.focus}</p>
+              <ul>
+                {job.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="resume-section" aria-labelledby="skills-h">
+        <h2 id="skills-h">Technical Skills</h2>
+        <dl class="skills-grid">
+          {
+            resume.skills.map((group) => (
+              <div class="skill-block">
+                <dt>{group.label}</dt>
+                <dd>{group.items.join(' · ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section class="resume-section" aria-labelledby="achievements-h">
+        <h2 id="achievements-h">Key Achievements</h2>
+        <ul class="achieve-list">
+          {
+            resume.achievements.map((item) => (
+              <li>
+                <strong>{item.title}:</strong> {item.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="resume-section" aria-labelledby="education-h">
+        <h2 id="education-h">Education</h2>
+        <ul class="edu-list">
+          {
+            resume.education.map((edu) => (
+              <li>
+                <strong>{edu.credential}</strong> | {edu.institution} | {edu.year}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="resume-section" aria-labelledby="certs-h">
+        <h2 id="certs-h">Certifications &amp; Languages</h2>
+        <p>
+          <strong>Languages:</strong> {resume.languages.join(' · ')}
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Certifications:</strong> {resume.certifications.join(' · ')}
+        </p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('print-resume')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, blogTracks } from '../data/site';
+import { resume } from '../data/resume';
+---
+
+<BaseLayout>
+  <div class="container">
+    <section class="hero fade-up" aria-labelledby="hero-title">
+      <p class="eyebrow" style="color: #9fe8d8;">Lead Software Engineer · 9+ years · 6 years Golang</p>
+      <h1 id="hero-title">{site.name}</h1>
+      <p class="hero__tagline fade-up fade-up-delay">
+        Broadband access networks (SDN / FTTH / GPON), high-throughput Go microservices, and distributed
+        control-plane systems — designed for reliability at telecom scale.
+      </p>
+      <div class="hero__actions fade-up fade-up-delay-2">
+        <a class="btn btn--primary" href="/resume/">View full resume</a>
+        <a class="btn btn--ghost" href="/blog/">Read the engineering blog</a>
+      </div>
+      <div class="hero__meta">
+        <span>{site.location}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.links.github} rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href={site.links.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a>
+        <a href={site.links.x} rel="noopener noreferrer" target="_blank">X</a>
+        <a href={site.links.medium} rel="noopener noreferrer" target="_blank">Medium</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="highlights-title">
+      <div class="section__head">
+        <p class="eyebrow">Highlights</p>
+        <h2 id="highlights-title">Signals from the work</h2>
+        <p>
+          Selected outcomes from Access 4.0 and earlier roles — uptime, throughput, and teams that ship
+          under SLA pressure.
+        </p>
+      </div>
+      <div class="highlight-grid">
+        {
+          resume.achievements.slice(0, 3).map((item) => (
+            <article class="highlight">
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="focus-title">
+      <div class="section__head">
+        <p class="eyebrow">Focus</p>
+        <h2 id="focus-title">Where the writing goes</h2>
+        <p>Two primary tracks on the blog — exploratory reasoning and hard-won Go findings.</p>
+      </div>
+      <div class="track-grid">
+        {
+          blogTracks.map((track) => (
+            <article class="track-panel">
+              <h2>{track.label}</h2>
+              <p>{track.description}</p>
+              <a href={`/blog/?category=${track.id}`}>Browse {track.shortLabel} →</a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="paths-title">
+      <div class="section__head">
+        <p class="eyebrow">Navigate</p>
+        <h2 id="paths-title">Quick paths</h2>
+      </div>
+      <div class="quick-links">
+        <a class="quick-link" href="/resume/">
+          <strong>Full resume</strong>
+          <span>Experience, skills, achievements — printable PDF-ready page.</span>
+        </a>
+        <a class="quick-link" href="/blog/">
+          <strong>Engineering blog</strong>
+          <span>Abductions &amp; Golang Niche Findings — filterable by track.</span>
+        </a>
+        <a class="quick-link" href={site.links.github} rel="noopener noreferrer" target="_blank">
+          <strong>GitHub</strong>
+          <span>Code and open contributions @amit2209.</span>
+        </a>
+        <a class="quick-link" href={site.links.linkedin} rel="noopener noreferrer" target="_blank">
+          <strong>LinkedIn</strong>
+          <span>Professional profile and career updates.</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

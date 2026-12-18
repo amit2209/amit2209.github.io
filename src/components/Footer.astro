@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>
+      © {year} {site.name} · Bangalore · Built with Astro for GitHub Pages
+    </p>
+    <div class="footer-links">
+      <a href={`mailto:${site.email}`}>Email</a>
+      <a href={site.links.github} rel="noopener noreferrer" target="_blank">GitHub</a>
+      <a href={site.links.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      <a href={site.links.x} rel="noopener noreferrer" target="_blank">X</a>
+      <a href={site.links.medium} rel="noopener noreferrer" target="_blank">Medium</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</footer>
