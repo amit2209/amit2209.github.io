@@ -367,6 +367,42 @@ html[data-theme='dark'] .astro-code {
   isolation: isolate;
 }
 
+.hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.hero__portrait {
+  flex-shrink: 0;
+  justify-self: end;
+}
+
+.profile-photo {
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+}
+
+.profile-photo--hero {
+  width: clamp(7.5rem, 18vw, 11.5rem);
+  height: clamp(7.5rem, 18vw, 11.5rem);
+  border: 3px solid color-mix(in srgb, #fff 55%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #000 18%, transparent),
+    0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.profile-photo--resume {
+  width: clamp(5.5rem, 14vw, 7.25rem);
+  height: clamp(5.5rem, 14vw, 7.25rem);
+  border: 2px solid var(--line);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
 .hero::before {
   content: '';
   position: absolute;
@@ -726,6 +762,18 @@ html[data-theme='dark'] .astro-code {
   box-shadow: var(--shadow);
 }
 
+.resume-doc__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem 1.5rem;
+}
+
+.resume-doc__identity {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
 .resume-doc__header h1 {
   font-size: clamp(2rem, 4vw, 2.7rem);
   margin-bottom: 0.25rem;
@@ -814,6 +862,16 @@ html[data-theme='dark'] .astro-code {
 }
 
 @media (max-width: 860px) {
+  .hero__layout {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .hero__portrait {
+    order: -1;
+    justify-self: start;
+  }
+
   .highlight-grid,
   .track-grid,
   .quick-links,
@@ -899,6 +957,15 @@ html[data-theme='dark'] .astro-code {
     border-radius: 0;
     padding: 0;
     box-shadow: none;
+  }
+
+  .profile-photo--resume {
+    width: 1.35in;
+    height: 1.35in;
+    border-color: #bbb;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
   .resume-section {

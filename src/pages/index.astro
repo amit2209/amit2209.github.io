@@ -7,23 +7,38 @@ import { resume } from '../data/resume';
 <BaseLayout>
   <div class="container">
     <section class="hero fade-up" aria-labelledby="hero-title">
-      <p class="eyebrow" style="color: #9fe8d8;">Lead Software Engineer · 9+ years · 6 years Golang</p>
-      <h1 id="hero-title">{site.name}</h1>
-      <p class="hero__tagline fade-up fade-up-delay">
-        Broadband access networks (SDN / FTTH / GPON), high-throughput Go microservices, and distributed
-        control-plane systems — designed for reliability at telecom scale.
-      </p>
-      <div class="hero__actions fade-up fade-up-delay-2">
-        <a class="btn btn--primary" href="/resume/">View full resume</a>
-        <a class="btn btn--ghost" href="/blog/">Read the engineering blog</a>
-      </div>
-      <div class="hero__meta">
-        <span>{site.location}</span>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={site.links.github} rel="noopener noreferrer" target="_blank">GitHub</a>
-        <a href={site.links.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a>
-        <a href={site.links.x} rel="noopener noreferrer" target="_blank">X</a>
-        <a href={site.links.medium} rel="noopener noreferrer" target="_blank">Medium</a>
+      <div class="hero__layout">
+        <div class="hero__copy">
+          <p class="eyebrow" style="color: #9fe8d8;">Lead Software Engineer · 9+ years · 6 years Golang</p>
+          <h1 id="hero-title">{site.name}</h1>
+          <p class="hero__tagline fade-up fade-up-delay">
+            Broadband access networks (SDN / FTTH / GPON), high-throughput Go microservices, and distributed
+            control-plane systems — designed for reliability at telecom scale.
+          </p>
+          <div class="hero__actions fade-up fade-up-delay-2">
+            <a class="btn btn--primary" href="/resume/">View full resume</a>
+            <a class="btn btn--ghost" href="/blog/">Read the engineering blog</a>
+          </div>
+          <div class="hero__meta">
+            <span>{site.location}</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.links.github} rel="noopener noreferrer" target="_blank">GitHub</a>
+            <a href={site.links.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a>
+            <a href={site.links.x} rel="noopener noreferrer" target="_blank">X</a>
+            <a href={site.links.medium} rel="noopener noreferrer" target="_blank">Medium</a>
+          </div>
+        </div>
+        <div class="hero__portrait fade-up fade-up-delay">
+          <img
+            class="profile-photo profile-photo--hero"
+            src="/images/amit-profile.jpg"
+            alt="Portrait of Amit Verma"
+            width="400"
+            height="400"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
       </div>
     </section>
 
