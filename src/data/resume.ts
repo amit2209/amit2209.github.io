@@ -89,10 +89,10 @@ export const resume = {
       ],
     },
     {
-      role: 'Systems Engineer',
-      company: 'TCS Mumbai',
+      role: 'Systems Engineer (Client-Site)',
+      company: "Avis Budget Group & Sainsbury's",
       period: 'Mar 2017 – Feb 2022',
-      focus: 'Enterprise Systems & Quality Assurance',
+      focus: "Client-site delivery for Avis Budget Group and Sainsbury's — enterprise systems & quality assurance",
       bullets: [
         'Created system testing procedures for enterprise applications against SLA and performance standards.',
         'Debugged production issues and reduced downtime by 30%; translated requirements into functional specs and test plans.',
@@ -103,7 +103,7 @@ export const resume = {
 
   education: [
     {
-      credential: 'B.Tech. Electronics & Communication Engineering',
+      credential: 'B.Tech. Ceramic Engineering',
       institution: 'NIT Rourkela',
       year: '2016',
     },

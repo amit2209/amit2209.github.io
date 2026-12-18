@@ -22,15 +22,26 @@ import { site } from '../data/site';
 
     <article class="resume-doc" itemscope itemtype="https://schema.org/Person">
       <header class="resume-doc__header">
-        <h1 itemprop="name">{resume.name}</h1>
-        <p itemprop="jobTitle">{resume.headline}</p>
-        <div class="resume-contacts">
-          <span itemprop="addressLocality">{resume.location}</span>
-          <a href={`mailto:${resume.email}`} itemprop="email">{resume.email}</a>
-          <a href={resume.linkedin} rel="noopener noreferrer" target="_blank" itemprop="sameAs">
-            {resume.linkedinDisplay}
-          </a>
-          <a href={site.links.github} rel="noopener noreferrer" target="_blank">github.com/amit2209</a>
+        <img
+          class="profile-photo profile-photo--resume"
+          src="/images/amit-profile.jpg"
+          alt="Portrait of Amit Verma"
+          width="400"
+          height="400"
+          itemprop="image"
+          decoding="async"
+        />
+        <div class="resume-doc__identity">
+          <h1 itemprop="name">{resume.name}</h1>
+          <p itemprop="jobTitle">{resume.headline}</p>
+          <div class="resume-contacts">
+            <span itemprop="addressLocality">{resume.location}</span>
+            <a href={`mailto:${resume.email}`} itemprop="email">{resume.email}</a>
+            <a href={resume.linkedin} rel="noopener noreferrer" target="_blank" itemprop="sameAs">
+              {resume.linkedinDisplay}
+            </a>
+            <a href={site.links.github} rel="noopener noreferrer" target="_blank">github.com/amit2209</a>
+          </div>
         </div>
       </header>
 
