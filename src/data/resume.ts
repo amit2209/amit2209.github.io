@@ -18,87 +18,65 @@ export type ResumeJob = {
 export const resume = {
   name: 'Amit Verma',
   headline:
-    'Lead Software Engineer | Broadband Access Networks & Microservices Architecture',
+    'Lead Go Engineer | Network Control-Plane & Carrier FTTH Systems',
   location: 'Bangalore, India',
   email: 'amitverma098@gmail.com',
   linkedin: 'https://www.linkedin.com/in/amit-verma-45159a84',
   linkedinDisplay: 'linkedin.com/in/amit-verma-45159a84',
 
-  summary: `Lead Software Engineer with 9+ years architecting and scaling broadband access networks and microservices infrastructure. Deep domain expertise in Deutsche Telekom’s Access 4.0 SDN platform, leading design and deployment of next-generation FTTH infrastructure serving millions of customers. Proven track record building high-performance, mission-critical systems in Go and Python with emphasis on reliability, low latency, and operational excellence. Strong mentor and technical leader guiding teams through architectural challenges in telecom software engineering.`,
+  summary: `Lead Go Engineer with 9+ years of experience (6+ years in Go) building production Kubernetes control planes for carrier FTTH — Deutsche Telekom Access 4.0 PAO, Kafka/NATS event choreography, RADIUS/BNG session scale, and NDO backbone orchestration.`,
 
   skills: [
     {
-      label: 'Programming',
-      items: ['Go (Golang)', 'Python', 'SQL'],
+      label: 'Languages & Runtime',
+      items: ['Go', 'errgroup', 'pprof', 'Python', 'SQL', 'Protobuf'],
     },
     {
-      label: 'Broadband & Telecom',
+      label: 'Control Plane & SDN',
       items: [
-        'Access Networks (FTTH, GPON)',
-        'SDN',
-        'QoS',
-        'Network Slicing',
-        'Open RAN fundamentals',
+        'SDN/FTTH',
+        'PAO',
+        'ZTP/VLAN/PPPoE',
+        'RADIUS/BNG',
+        'rtBrick',
+        'NDO/BGP/ISIS',
       ],
     },
     {
-      label: 'Microservices',
+      label: 'Platform & Orchestration',
+      items: ['Kubernetes/K3s', 'Helm', 'Docker', 'Postgres', 'Longhorn'],
+    },
+    {
+      label: 'Messaging & Events',
+      items: ['Kafka', 'NATS', 'Event-Driven Architecture'],
+    },
+    {
+      label: 'Data & Integrations',
+      items: ['Couchbase', 'Braintree', 'Third-party payment & logistics APIs'],
+    },
+    {
+      label: 'Cloud & Delivery',
       items: [
-        'Design Patterns',
-        'RESTful APIs',
-        'Event-Driven Architecture',
-        'Service Mesh',
-      ],
-    },
-    {
-      label: 'Data & Messaging',
-      items: ['PostgreSQL', 'Couchbase', 'Kafka'],
-    },
-    {
-      label: 'Integrations',
-      items: ['Braintree', 'Third-party payment & logistics APIs'],
-    },
-    {
-      label: 'Containers',
-      items: ['Docker', 'Kubernetes', 'Helm', 'High-Availability Deployments'],
-    },
-    {
-      label: 'Cloud & DevOps',
-      items: ['AWS (EC2, Lambda, CloudWatch, VPC)', 'Terraform', 'IaC'],
-    },
-    {
-      label: 'CI/CD & Testing',
-      items: [
+        'AWS (EC2, Lambda, CloudWatch, VPC)',
+        'Terraform',
         'Jenkins',
         'CircleCI',
-        'Unit/Integration/Contract Testing',
-        'Automated Deployments',
-      ],
-    },
-    {
-      label: 'Performance',
-      items: [
-        'High-Throughput Systems',
-        'Low-Latency Networks',
-        'PostgreSQL Optimization',
-        '99.9% SLA',
       ],
     },
   ],
 
   experience: [
     {
-      role: 'Lead Engineer',
+      role: 'Lead Software Engineer',
       company: 'Radisys Corporation',
       period: 'Jul 2022 – Present',
-      focus: 'Deutsche Telekom Access 4.0 — SDN Broadband Access Platform',
+      focus: 'Deutsche Telekom Access 4.0 | Remote / Bangalore',
       bullets: [
-        'Led design and implementation of a microservices architecture for software-defined broadband access, moving from monolithic telecom systems to distributed services for millions of FTTH customers under a 99.9% uptime SLA.',
-        'Built Golang microservices for high-throughput, ultra-low-latency network configuration; engineered QoS paths that process millions of policy updates per day with sub-100ms response times — control-plane work where latency and correctness are the product.',
-        'Containerized platform services with Docker and Kubernetes/Helm; applied networking policies and service-mesh patterns against telecom SLA constraints.',
-        'Partnered with network engineers and architects to turn GPON, fiber provisioning, and SDN protocol requirements into production-grade software.',
-        'Built comprehensive test suites (95% coverage) and CI/CD pipelines across development, staging, and production.',
-        'Optimized critical services for constrained telecom environments, cutting response times by 40% while holding reliability targets.',
+        'Owned event-driven network diagnosis end-to-end across Access 4.0 PAO control services; parallelized mutually exclusive checks using bounded Go goroutine fan-out (errgroup + SetLimit, cancel-on-first-error, zero shared-state races), cutting end-to-end diagnosis time by ~40% for operators and field engineering.',
+        'Built and operated production Go microservices on per-POD Kubernetes/K3s clusters (Helm, Postgres, Longhorn) across the PAO slice (pao-actor, pao-switch-core, empty-session controller, Service Controller, Switch-C), translating inventory state into idempotent config pushes (ZTP, VLAN/PPPoE, IP pools, LI) toward rtBrick leaf/spine fabric and OLT/PON elements.',
+        'Engineered production Kafka and NATS protobuf pub/sub consumers with health-gated readiness (pause/resume consumption), partition-key ordering, and slow-consumer isolation for port-down, empty-session, and policy event flows.',
+        'Implemented backbone-facing NEP configuration consumers and BGP diagnosis request handlers aligned with NDO-orchestrated LSR link switchover — covering trunk/ISIS sequencing, conditional BGP phase separation, fallback/rollback paths, and backboneFacingLinkSwitchOverStarted signaling toward NMS/NDO.',
+        'Operated and debugged the carrier FTTH session plane (Prosecco NAS authorizer ↔ PFS RADIUS ↔ BNG fleet) across shipping releases (A4_07–A4_12) using CPS analyzers, PFS/RADIUS monitors, multi-namespace K8s structured log RCA, and live Go pprof CPU profiling on critical services like pao-actor.',
       ],
     },
     {
@@ -159,19 +137,19 @@ export const resume = {
 
   achievements: [
     {
-      title: 'Access 4.0 Platform Launch',
+      title: 'Diagnosis Latency',
       detail:
-        'Architected and contributed to Deutsche Telekom SDN broadband platform now serving millions of FTTH customers across European markets.',
+        'Cut Access 4.0 PAO end-to-end network diagnosis time by ~40% via bounded Go errgroup fan-out across mutually exclusive checks.',
     },
     {
-      title: 'Mission-Critical Infrastructure',
+      title: 'PAO Control Plane',
       detail:
-        'Maintained 99.9% uptime handling millions of network provisioning requests daily.',
+        'Shipped and operated Go microservices on per-POD Kubernetes/K3s (Helm, Postgres, Longhorn) for desired-state reconciliation toward rtBrick fabric and OLT/PON.',
     },
     {
-      title: 'Performance Excellence',
+      title: 'NDO Backbone Orchestration',
       detail:
-        '40% improvement in service response times via microservices optimization and caching.',
+        'Implemented NEP/BGP diagnosis handlers for NDO-orchestrated LSR link switchover with trunk/ISIS sequencing, BGP phase separation, and fallback/rollback paths.',
     },
     {
       title: 'Chop Chop Mobile Backend',
@@ -184,9 +162,9 @@ export const resume = {
         'Built Golang replication and Kafka pipeline code to move IBM IMS DB data into Couchbase, with custom client/server harnesses for end-to-end validation.',
     },
     {
-      title: 'Technical Leadership',
+      title: 'Session Plane Operations',
       detail:
-        'Mentored junior engineers in microservices, SDN, and modern development practices.',
+        'Debugged carrier FTTH session scale (Prosecco ↔ PFS RADIUS ↔ BNG) across A4_07–A4_12 with CPS analyzers, structured log RCA, and live Go pprof on pao-actor.',
     },
   ],
 
