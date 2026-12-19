@@ -2,7 +2,7 @@ export const site = {
   name: 'Amit Verma',
   title: 'Amit Verma — Lead Go Engineer',
   description:
-    'Lead Go Engineer with 9+ years of experience (6+ years in Go) building production Kubernetes control planes for carrier FTTH — Deutsche Telekom Access 4.0 PAO, Kafka/NATS event choreography, RADIUS/BNG session scale, and NDO backbone orchestration.',
+    'Lead Go Engineer with 9+ years of experience (6+ years in Go) building production Kubernetes control planes for carrier FTTH — Deutsche Telekom Access 4.0 SDN access-fabric control plane, Kafka/NATS event choreography, RADIUS/BNG session scale, and external multi-domain / backbone network orchestration.',
   location: 'Bangalore, India',
   email: 'amitverma098@gmail.com',
   url: 'https://amit2209.github.io',

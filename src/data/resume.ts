@@ -24,7 +24,7 @@ export const resume = {
   linkedin: 'https://www.linkedin.com/in/amit-verma-45159a84',
   linkedinDisplay: 'linkedin.com/in/amit-verma-45159a84',
 
-  summary: `Lead Go Engineer with 9+ years of experience (6+ years in Go) building production Kubernetes control planes for carrier FTTH — Deutsche Telekom Access 4.0 PAO, Kafka/NATS event choreography, RADIUS/BNG session scale, and NDO backbone orchestration.`,
+  summary: `Lead Go Engineer with 9+ years of experience (6+ years in Go) building production Kubernetes control planes for carrier FTTH — Deutsche Telekom Access 4.0 SDN access-fabric control plane, Kafka/NATS event choreography, RADIUS/BNG session scale, and external multi-domain / backbone network orchestration.`,
 
   skills: [
     {
@@ -35,11 +35,11 @@ export const resume = {
       label: 'Control Plane & SDN',
       items: [
         'SDN/FTTH',
-        'PAO',
+        'Access-fabric control plane',
         'ZTP/VLAN/PPPoE',
         'RADIUS/BNG',
-        'rtBrick',
-        'NDO/BGP/ISIS',
+        'Disaggregated leaf/spine',
+        'Network orchestrator / BGP / ISIS',
       ],
     },
     {
@@ -72,11 +72,11 @@ export const resume = {
       period: 'Jul 2022 – Present',
       focus: 'Deutsche Telekom Access 4.0 | Remote / Bangalore',
       bullets: [
-        'Owned event-driven network diagnosis end-to-end across Access 4.0 PAO control services; parallelized mutually exclusive checks using bounded Go goroutine fan-out (errgroup + SetLimit, cancel-on-first-error, zero shared-state races), cutting end-to-end diagnosis time by ~40% for operators and field engineering.',
-        'Built and operated production Go microservices on per-POD Kubernetes/K3s clusters (Helm, Postgres, Longhorn) across the PAO slice (pao-actor, pao-switch-core, empty-session controller, Service Controller, Switch-C), translating inventory state into idempotent config pushes (ZTP, VLAN/PPPoE, IP pools, LI) toward rtBrick leaf/spine fabric and OLT/PON elements.',
-        'Engineered production Kafka and NATS protobuf pub/sub consumers with health-gated readiness (pause/resume consumption), partition-key ordering, and slow-consumer isolation for port-down, empty-session, and policy event flows.',
-        'Implemented backbone-facing NEP configuration consumers and BGP diagnosis request handlers aligned with NDO-orchestrated LSR link switchover — covering trunk/ISIS sequencing, conditional BGP phase separation, fallback/rollback paths, and backboneFacingLinkSwitchOverStarted signaling toward NMS/NDO.',
-        'Operated and debugged the carrier FTTH session plane (Prosecco NAS authorizer ↔ PFS RADIUS ↔ BNG fleet) across shipping releases (A4_07–A4_12) using CPS analyzers, PFS/RADIUS monitors, multi-namespace K8s structured log RCA, and live Go pprof CPU profiling on critical services like pao-actor.',
+        'Owned event-driven network diagnosis end-to-end across Access 4.0 SDN access-fabric control-plane services; parallelized mutually exclusive checks using bounded Go goroutine fan-out (errgroup + SetLimit, cancel-on-first-error, zero shared-state races), cutting end-to-end diagnosis time by ~40% for operators and field engineering.',
+        'Built and operated production Go microservices on per-POD Kubernetes/K3s clusters (Helm, Postgres, Longhorn) across the SDN access-fabric control plane (device-configuration actors, switch-control microservices, stale-session / subscriber-session reconciliation controller, access control-plane microservices, switch-control services), translating inventory state into idempotent config pushes (ZTP, VLAN/PPPoE, IP pools, LI) toward disaggregated leaf/spine fabric and OLT/PON elements.',
+        'Engineered production Kafka and NATS protobuf pub/sub consumers with health-gated readiness (pause/resume consumption), partition-key ordering, and slow-consumer isolation for port-down, stale-session / subscriber-session, and policy event flows.',
+        'Implemented backbone-facing network element provisioning configuration consumers and BGP diagnosis request handlers aligned with backbone LSR link switchover via an external multi-domain / backbone network orchestrator — covering trunk/ISIS sequencing, conditional BGP phase separation, fallback/rollback paths, and switchover lifecycle event signaling toward the NMS/orchestrator.',
+        'Operated and debugged the carrier FTTH NAS/RADIUS authorization & session plane (NAS ↔ RADIUS ↔ BNG fleet) across production carrier release cycles using CPS analyzers, NAS/RADIUS monitors, multi-namespace K8s structured log RCA, and live Go pprof CPU profiling on critical control-plane actors.',
       ],
     },
     {
@@ -124,7 +124,7 @@ export const resume = {
 
   education: [
     {
-      credential: 'B.Tech. Ceramic Engineering',
+      credential: 'B.Tech.',
       institution: 'NIT Rourkela',
       year: '2016',
     },
@@ -139,17 +139,17 @@ export const resume = {
     {
       title: 'Diagnosis Latency',
       detail:
-        'Cut Access 4.0 PAO end-to-end network diagnosis time by ~40% via bounded Go errgroup fan-out across mutually exclusive checks.',
+        'Cut Access 4.0 SDN access-fabric control-plane end-to-end network diagnosis time by ~40% via bounded Go errgroup fan-out across mutually exclusive checks.',
     },
     {
-      title: 'PAO Control Plane',
+      title: 'SDN Access Control Plane',
       detail:
-        'Shipped and operated Go microservices on per-POD Kubernetes/K3s (Helm, Postgres, Longhorn) for desired-state reconciliation toward rtBrick fabric and OLT/PON.',
+        'Shipped and operated Go microservices on per-POD Kubernetes/K3s (Helm, Postgres, Longhorn) for desired-state reconciliation toward disaggregated leaf/spine fabric and OLT/PON.',
     },
     {
-      title: 'NDO Backbone Orchestration',
+      title: 'Backbone Network Orchestration',
       detail:
-        'Implemented NEP/BGP diagnosis handlers for NDO-orchestrated LSR link switchover with trunk/ISIS sequencing, BGP phase separation, and fallback/rollback paths.',
+        'Implemented network element provisioning and BGP diagnosis handlers for backbone LSR link switchover with trunk/ISIS sequencing, BGP phase separation, and fallback/rollback paths.',
     },
     {
       title: 'Chop Chop Mobile Backend',
@@ -164,7 +164,7 @@ export const resume = {
     {
       title: 'Session Plane Operations',
       detail:
-        'Debugged carrier FTTH session scale (Prosecco ↔ PFS RADIUS ↔ BNG) across A4_07–A4_12 with CPS analyzers, structured log RCA, and live Go pprof on pao-actor.',
+        'Debugged carrier FTTH session scale (NAS/RADIUS authorization & session plane ↔ BNG) across production carrier release cycles with CPS analyzers, structured log RCA, and live Go pprof on critical control-plane actors.',
     },
   ],
 
