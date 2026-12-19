@@ -2,13 +2,15 @@
 title: "Law 1: Solve the Problem Behind the Problem"
 description: "The request always arrives dressed in the clothes of the old system. Undress it."
 pubDate: 2026-11-30
-category: abductions
+category: ai-era
 tags:
   - when-code-is-cheap
-  - abductions
+  - ai-era
   - engineering
   - problem-framing
   - mental-models
+heroImage: /images/blog/law-01-header.jpg
+heroImageAlt: "Abstract header illustration for Law 1 — Solve the Problem Behind the Problem"
 canonicalUrl: "https://medium.com/@amitverma_76256/law-1-solve-the-problem-behind-the-problem-f82cf92405d4"
 ---
 

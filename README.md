@@ -37,10 +37,10 @@ Requires Node.js 22+.
 
 ### Blog tracks
 
-- **Abductions** (`category: abductions`) — abductive reasoning, mental models, domain/idea explorations
+- **Surviving the AI Era** (`category: ai-era`) — grounded essays helping engineers navigate anxiety in the AI era; what endures when code becomes cheap
 - **Golang Niche Findings** (`category: golang`) — Go internals, concurrency, packages, control-plane engineering
 
-Filter on the blog page with `/blog/?category=abductions` or `/blog/?category=golang` (client-side filters work on the static GitHub Pages build).
+Filter on the blog page with `/blog/?category=ai-era` or `/blog/?category=golang` (client-side filters work on the static GitHub Pages build). Legacy `?category=abductions` still resolves to the AI Era track.
 
 ## Adding a blog post
 
@@ -58,7 +58,7 @@ Filter on the blog page with `/blog/?category=abductions` or `/blog/?category=go
    title: "Your post title"
    description: "One-sentence summary for listings and RSS."
    pubDate: 2026-03-01
-   category: golang          # or: abductions
+   category: golang          # or: ai-era
    tags: [concurrency, runtime]
    draft: false              # must be false (or omitted) to publish
    heroImage: /images/blog/sync-pool-gc-pressure/hero.png   # optional
@@ -97,7 +97,7 @@ Filter on the blog page with `/blog/?category=abductions` or `/blog/?category=go
 | `description` | string | Required — used in cards, meta, RSS |
 | `pubDate` | date | Required |
 | `updatedDate` | date | Optional |
-| `category` | `abductions` \| `golang` | Required — primary track |
+| `category` | `ai-era` \| `golang` | Required — primary track |
 | `tags` | string[] | Optional |
 | `draft` | boolean | Default `false`; `true` excludes from site |
 | `heroImage` | string | Optional path under `public/` |

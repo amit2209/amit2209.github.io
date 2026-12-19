@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import type { BlogCategory } from '../data/site';
+import { blogTracks, type BlogCategory } from '../data/site';
 
 export type BlogPost = CollectionEntry<'blog'>;
 
@@ -28,5 +28,5 @@ export function formatDate(date: Date): string {
 }
 
 export function categoryLabel(category: BlogCategory): string {
-  return category === 'abductions' ? 'Abductions' : 'Golang Niche Findings';
+  return blogTracks.find((track) => track.id === category)?.label ?? category;
 }

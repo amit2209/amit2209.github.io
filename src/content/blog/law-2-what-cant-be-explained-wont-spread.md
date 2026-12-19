@@ -2,13 +2,15 @@
 title: "Law 2: What Can’t Be Explained Won’t Spread"
 description: "Being right is the price of entry. Being understood is the price of influence."
 pubDate: 2026-12-01
-category: abductions
+category: ai-era
 tags:
   - when-code-is-cheap
-  - abductions
+  - ai-era
   - engineering
   - understandability
   - consensus
+heroImage: /images/blog/law-02-header.jpg
+heroImageAlt: "Abstract header illustration for Law 2 — What Can't Be Explained Won't Spread"
 canonicalUrl: "https://medium.com/@amitverma_76256/law-2-what-cant-be-explained-won-t-spread-1ea72d18760c"
 ---
 

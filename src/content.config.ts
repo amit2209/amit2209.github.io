@@ -9,7 +9,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     /** Primary editorial track */
-    category: z.enum(['abductions', 'golang']),
+    category: z.enum(['ai-era', 'golang']),
     tags: z.array(z.string()).default([]),
     /** Drafts are kept out of listings, RSS, and sitemap routes */
     draft: z.boolean().default(false),

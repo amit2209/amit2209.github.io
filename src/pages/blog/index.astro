@@ -18,15 +18,15 @@ const postsByTrack = Object.fromEntries(
 
 <BaseLayout
   title="Blog"
-  description="Engineering blog by Amit Verma — Abductions (reasoning & mental models) and Golang Niche Findings."
+  description="Engineering blog by Amit Verma — Surviving the AI Era and Golang Niche Findings."
 >
   <div class="container section" style="padding-top:2rem;">
     <div class="section__head">
       <p class="eyebrow">Engineering notes</p>
       <h1 style="font-size:clamp(2rem,4vw,2.8rem);margin-bottom:0.4rem;">Blog</h1>
       <p>
-        Two tracks: abductive explorations and Go niche findings from control-plane and microservices work.
-        Filter by category, or subscribe via <a href="/rss.xml">RSS</a>.
+        Two tracks: grounded essays for the AI era, and Go niche findings from control-plane and
+        microservices work. Filter by category, or subscribe via <a href="/rss.xml">RSS</a>.
       </p>
     </div>
 
@@ -66,13 +66,25 @@ const postsByTrack = Object.fromEntries(
         <div id="blog-posts" class="post-list">
           {allPosts.map((post) => (
             <a class="post-card" href={`/blog/${post.id}/`} data-category={post.data.category}>
-              <div class="post-meta">
-                <span class="tag">{categoryLabel(post.data.category)}</span>
-                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-                <span>{readingTime(post.body ?? '')}</span>
+              {post.data.heroImage && (
+                <div class="post-card__media">
+                  <img
+                    src={post.data.heroImage}
+                    alt={post.data.heroImageAlt ?? ''}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
+              <div class="post-card__body">
+                <div class="post-meta">
+                  <span class="tag">{categoryLabel(post.data.category)}</span>
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <span>{readingTime(post.body ?? '')}</span>
+                </div>
+                <h2>{post.data.title}</h2>
+                <p style="margin:0;color:var(--ink-muted);">{post.data.description}</p>
               </div>
-              <h2>{post.data.title}</h2>
-              <p style="margin:0;color:var(--ink-muted);">{post.data.description}</p>
             </a>
           ))}
         </div>
@@ -107,14 +119,19 @@ const postsByTrack = Object.fromEntries(
 
 <script>
   const labels: Record<string, string> = {
-    abductions: 'Abductions',
+    'ai-era': 'Surviving the AI Era',
     golang: 'Golang Niche Findings',
   };
 
+  function resolveCategory(raw: string | null): string {
+    if (raw === 'abductions' || raw === 'ai-era') return 'ai-era';
+    if (raw === 'golang') return 'golang';
+    return 'all';
+  }
+
   function applyFilter() {
     const params = new URLSearchParams(window.location.search);
-    const raw = params.get('category');
-    const category = raw === 'abductions' || raw === 'golang' ? raw : 'all';
+    const category = resolveCategory(params.get('category'));
 
     document.querySelectorAll<HTMLAnchorElement>('.filter-chip').forEach((chip) => {
       chip.classList.toggle('is-active', chip.dataset.filter === category);
