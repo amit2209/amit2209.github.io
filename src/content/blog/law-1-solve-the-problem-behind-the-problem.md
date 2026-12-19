@@ -9,6 +9,8 @@ tags:
   - engineering
   - problem-framing
   - mental-models
+heroImage: /images/blog/law-01-header.jpg
+heroImageAlt: "Abstract header illustration for Law 1 — Solve the Problem Behind the Problem"
 canonicalUrl: "https://medium.com/@amitverma_76256/law-1-solve-the-problem-behind-the-problem-f82cf92405d4"
 ---
 
