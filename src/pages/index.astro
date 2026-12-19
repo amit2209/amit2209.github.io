@@ -47,13 +47,17 @@ import { resume } from '../data/resume';
         <p class="eyebrow">Highlights</p>
         <h2 id="highlights-title">Signals from the work</h2>
         <p>
-          Selected outcomes from Access 4.0 and earlier roles — uptime, throughput, and teams that ship
-          under SLA pressure.
+          Concrete systems work — Access 4.0 control-plane reliability, Chop Chop mobile backend
+          integrations, and mainframe-to-NoSQL replication under real production constraints.
         </p>
       </div>
       <div class="highlight-grid">
         {
-          resume.achievements.slice(0, 3).map((item) => (
+          [
+            resume.achievements[0],
+            resume.achievements[3],
+            resume.achievements[4],
+          ].map((item) => (
             <article class="highlight">
               <h3>{item.title}</h3>
               <p>{item.detail}</p>

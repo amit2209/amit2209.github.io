@@ -1,4 +1,20 @@
-/** Source of truth: Amit_Verma_Resume_9plus.txt (phone omitted for privacy). */
+/** Source of truth: Amit_Verma_Resume_9plus.txt + owner-provided engineering details (phone omitted for privacy). */
+
+export type ResumeLink = {
+  label: string;
+  href: string;
+};
+
+export type ResumeJob = {
+  role: string;
+  company: string;
+  period: string;
+  focus: string;
+  /** Optional product/docs links rendered next to the focus line. */
+  links?: readonly ResumeLink[];
+  bullets: readonly string[];
+};
+
 export const resume = {
   name: 'Amit Verma',
   headline:
@@ -35,6 +51,14 @@ export const resume = {
       ],
     },
     {
+      label: 'Data & Messaging',
+      items: ['PostgreSQL', 'Couchbase', 'Kafka'],
+    },
+    {
+      label: 'Integrations',
+      items: ['Braintree', 'Third-party payment & logistics APIs'],
+    },
+    {
       label: 'Containers',
       items: ['Docker', 'Kubernetes', 'Helm', 'High-Availability Deployments'],
     },
@@ -67,14 +91,14 @@ export const resume = {
       role: 'Lead Engineer',
       company: 'Radisys Corporation',
       period: 'Jul 2022 – Present',
-      focus: 'Deutsche Telekom Access 4.0 Project – SDN Broadband Access Platform',
+      focus: 'Deutsche Telekom Access 4.0 — SDN Broadband Access Platform',
       bullets: [
-        'Led design and implementation of microservices architecture for software-defined broadband access, transitioning from monolithic telecom systems to distributed services for millions of FTTH customers with 99.9% uptime SLA.',
-        'Built Golang microservices for high-throughput, ultra-low-latency network configurations; engineered QoS systems processing millions of policy updates per day with sub-100ms response times.',
-        'Containerized platform services with Docker and Kubernetes/Helm; implemented networking policies and service mesh patterns for telecom SLA requirements.',
-        'Collaborated with network engineers and architects to translate GPON, fiber provisioning, and SDN protocols into production-grade software.',
+        'Led design and implementation of a microservices architecture for software-defined broadband access, moving from monolithic telecom systems to distributed services for millions of FTTH customers under a 99.9% uptime SLA.',
+        'Built Golang microservices for high-throughput, ultra-low-latency network configuration; engineered QoS paths that process millions of policy updates per day with sub-100ms response times — control-plane work where latency and correctness are the product.',
+        'Containerized platform services with Docker and Kubernetes/Helm; applied networking policies and service-mesh patterns against telecom SLA constraints.',
+        'Partnered with network engineers and architects to turn GPON, fiber provisioning, and SDN protocol requirements into production-grade software.',
         'Built comprehensive test suites (95% coverage) and CI/CD pipelines across development, staging, and production.',
-        'Optimized critical services for constrained telecom environments, cutting response times by 40% while meeting reliability requirements.',
+        'Optimized critical services for constrained telecom environments, cutting response times by 40% while holding reliability targets.',
       ],
     },
     {
@@ -83,23 +107,42 @@ export const resume = {
       period: 'Feb 2022 – Jun 2022',
       focus: 'Payment Gateway & Backend Services',
       bullets: [
-        'Developed high-performance Golang backend services for payment processing with ACID compliance.',
-        'Used AWS for deployment and monitoring (CloudWatch); optimized PostgreSQL for high-throughput pipelines.',
-        'Integrated services into Jenkins CI/CD and maintained peer-reviewed testing standards.',
+        'Built high-performance Golang backend services for payment processing with ACID guarantees on the critical path.',
+        'Deployed and monitored on AWS (CloudWatch); tuned PostgreSQL for high-throughput payment pipelines.',
+        'Wired services into Jenkins CI/CD with peer-reviewed testing as the release gate.',
       ],
     },
     {
-      role: 'Systems Engineer (Client-Site)',
-      company: "Avis Budget Group & Sainsbury's",
-      period: 'Mar 2017 – Feb 2022',
-      focus: "Client-site delivery for Avis Budget Group and Sainsbury's — enterprise systems & quality assurance",
+      role: 'Systems Engineer',
+      company: "Client-Site · Sainsbury's",
+      period: 'within Mar 2017 – Feb 2022',
+      focus:
+        "Golang monolith managing backend APIs consumed by the Android and iOS apps for Sainsbury's rapid grocery delivery product",
+      links: [
+        {
+          label: 'Chop Chop',
+          href: 'https://chopchopapp.co.uk/',
+        },
+      ],
       bullets: [
-        'Created system testing procedures for enterprise applications against SLA and performance standards.',
-        'Debugged production issues and reduced downtime by 30%; translated requirements into functional specs and test plans.',
-        'Contributed to agile planning and delivery estimation for enterprise applications.',
+        'Owned Braintree payment integrations inside the core Go API monolith — checkout and payment flows where third-party failure modes surface directly in the mobile customer path.',
+        'Integrated Uber delivery APIs for last-mile dispatch and delivery-state coordination with external logistics, keeping order fulfillment in sync across systems that fail independently.',
+        'Resolved production SLA incidents affecting mobile checkout and delivery fulfillment — debugging live failures in a monolith that every app request depended on.',
       ],
     },
-  ],
+    {
+      role: 'Systems Engineer',
+      company: 'Client-Site · Avis Budget Group',
+      period: 'within Mar 2017 – Feb 2022',
+      focus:
+        'Career start — legacy mainframe data migration from IBM IMS DB to Couchbase (NoSQL)',
+      bullets: [
+        'Built Golang replication code to move and sync data from IBM IMS into Couchbase, where fidelity between hierarchical mainframe records and a document store is the hard constraint.',
+        'Built Kafka integration for the streaming/replication pipeline that carried that data between systems.',
+        'Wrote custom client and server harnesses to test and validate replication and messaging behavior end-to-end before trusting the cutover path.',
+      ],
+    },
+  ] satisfies readonly ResumeJob[],
 
   education: [
     {
@@ -129,6 +172,16 @@ export const resume = {
       title: 'Performance Excellence',
       detail:
         '40% improvement in service response times via microservices optimization and caching.',
+    },
+    {
+      title: 'Chop Chop Mobile Backend',
+      detail:
+        "Built Braintree payments, Uber delivery integrations, and production SLA fixes in the Golang monolith serving Sainsbury's Chop Chop Android and iOS apps.",
+    },
+    {
+      title: 'Mainframe → NoSQL Migration',
+      detail:
+        'Built Golang replication and Kafka pipeline code to move IBM IMS DB data into Couchbase, with custom client/server harnesses for end-to-end validation.',
     },
     {
       title: 'Technical Leadership',

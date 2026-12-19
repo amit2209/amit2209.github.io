@@ -61,7 +61,26 @@ import { site } from '../data/site';
                 </strong>
                 <span class="job__period">{job.period}</span>
               </div>
-              <p class="job__focus">{job.focus}</p>
+              <p class="job__focus">
+                {job.focus}
+                {
+                  job.links?.length ? (
+                    <>
+                      {' '}
+                      (
+                      {job.links.map((link, i) => (
+                        <>
+                          {i > 0 ? ', ' : null}
+                          <a href={link.href} rel="noopener noreferrer" target="_blank">
+                            {link.label}
+                          </a>
+                        </>
+                      ))}
+                      )
+                    </>
+                  ) : null
+                }
+              </p>
               <ul>
                 {job.bullets.map((bullet) => (
                   <li>{bullet}</li>
