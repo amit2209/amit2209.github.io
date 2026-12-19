@@ -2,15 +2,17 @@
 title: "Law 3: Volume Beats Elegance"
 description: "The best design wins the argument. The cheapest good-enough design wins the street."
 pubDate: 2026-12-10
-category: abductions
+category: ai-era
 tags:
   - ai
   - skills
   - generative-ai-era
   - job-hunting
   - when-code-is-cheap
-  - abductions
+  - ai-era
   - engineering
+heroImage: /images/blog/law-03-header.png
+heroImageAlt: "Abstract header illustration for Law 3 — Volume Beats Elegance"
 canonicalUrl: "https://medium.com/@amitverma_76256/law-3-volume-beats-elegance-97f7a13a3292"
 ---
 

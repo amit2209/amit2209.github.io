@@ -64,7 +64,7 @@ func encodePolicy(id string, payload []byte) []byte {
 
 ## Checklist before publish
 
-- [ ] Frontmatter `category` is `golang` or `abductions`
+- [ ] Frontmatter `category` is `golang` or `ai-era`
 - [ ] `draft: false`
 - [ ] Images load from `/images/...` (public folder)
 - [ ] Code fences use a language tag (`go`, `bash`, …)

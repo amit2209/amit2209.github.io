@@ -16,11 +16,11 @@ export const site = {
 
 export const blogTracks = [
   {
-    id: 'abductions' as const,
-    label: 'Abductions',
-    shortLabel: 'Abductions',
+    id: 'ai-era' as const,
+    label: 'Surviving the AI Era',
+    shortLabel: 'AI Era',
     description:
-      'Abductive reasoning, mental models, and explorations across domains and ideas — following the most promising explanations.',
+      'Grounded essays for engineers navigating anxiety in the AI era — what actually endures when code becomes cheap.',
   },
   {
     id: 'golang' as const,

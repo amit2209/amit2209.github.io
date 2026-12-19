@@ -2,15 +2,17 @@
 title: "Law 4: Ship Running Code Before the Standard"
 description: "A perfect plan on paper loses to a working thing in people’s hands."
 pubDate: 2026-12-10
-category: abductions
+category: ai-era
 tags:
   - leadership-coaching
   - ai
   - skills-for-the-ai-era
   - future-of-coding
   - when-code-is-cheap
-  - abductions
+  - ai-era
   - engineering
+heroImage: /images/blog/law-04-header.png
+heroImageAlt: "Abstract header illustration for Law 4 — Ship Running Code Before the Standard"
 canonicalUrl: "https://medium.com/@amitverma_76256/law-4-ship-running-code-before-the-standard-661f3fbb884b"
 ---
 
