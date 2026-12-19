@@ -832,6 +832,11 @@ html[data-theme='dark'] .astro-code {
   margin-bottom: 0.55rem;
 }
 
+.job__focus a {
+  font-style: normal;
+  font-weight: 600;
+}
+
 .job ul,
 .achieve-list,
 .edu-list {
@@ -969,6 +974,13 @@ html[data-theme='dark'] .astro-code {
   }
 
   .resume-section {
+    break-inside: auto;
+  }
+
+  .job,
+  .skill-block,
+  .achieve-list li,
+  .edu-list li {
     break-inside: avoid;
   }
 
@@ -977,7 +989,8 @@ html[data-theme='dark'] .astro-code {
     text-decoration: none;
   }
 
-  .resume-contacts a::after {
+  .resume-contacts a::after,
+  .job__focus a::after {
     content: ' (' attr(href) ')';
     font-size: 0.85em;
     color: #444;
