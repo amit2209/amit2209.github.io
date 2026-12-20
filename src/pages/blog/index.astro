@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SubscribeBox from '../../components/SubscribeBox.astro';
 import { blogTracks, type BlogCategory } from '../../data/site';
 import {
   categoryLabel,
@@ -114,6 +115,8 @@ const postsByTrack = Object.fromEntries(
         </div>
       )
     }
+
+    <SubscribeBox />
   </div>
 </BaseLayout>
 

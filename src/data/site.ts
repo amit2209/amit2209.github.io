@@ -14,6 +14,9 @@ export const site = {
   },
 } as const;
 
+/** Buttondown newsletter handle used by SubscribeBox. Change if the Buttondown username differs. */
+export const BUTTONDOWN_USERNAME = 'amit2209';
+
 export const blogTracks = [
   {
     id: 'ai-era' as const,

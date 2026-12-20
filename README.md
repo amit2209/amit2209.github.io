@@ -42,6 +42,10 @@ Requires Node.js 22+.
 
 Filter on the blog page with `/blog/?category=ai-era` or `/blog/?category=golang` (client-side filters work on the static GitHub Pages build). Legacy `?category=abductions` still resolves to the AI Era track.
 
+### Email subscribe (Buttondown)
+
+Blog posts and `/blog/` include a Buttondown embed via `SubscribeBox`. The newsletter handle is set as `BUTTONDOWN_USERNAME` in `src/data/site.ts` (currently `amit2209`). Change that constant if the Buttondown username differs.
+
 ## Adding a blog post
 
 1. **Copy a draft template** from `src/content/drafts/` into `src/content/blog/`:
