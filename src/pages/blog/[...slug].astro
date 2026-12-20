@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SubscribeBox from '../../components/SubscribeBox.astro';
 import { categoryLabel, formatDate, readingTime } from '../../utils/blog';
 
 export async function getStaticPaths() {
@@ -70,6 +71,8 @@ const minutes = readingTime(post.body ?? '');
         </p>
       )
     }
+
+    <SubscribeBox tag={post.data.category} />
 
     <p style="margin-top:2.5rem;">
       <a href="/blog">← Back to blog</a>
