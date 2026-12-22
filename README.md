@@ -39,8 +39,9 @@ Requires Node.js 22+.
 
 - **Surviving the AI Era** (`category: ai-era`) — grounded essays helping engineers navigate anxiety in the AI era; what endures when code becomes cheap
 - **Golang Niche Findings** (`category: golang`) — Go internals, concurrency, packages, control-plane engineering
+- **Modern Ways of Working** (`category: modern-ways`) — plain-English guides to practical AI workflows: skills, agent loops, harnesses, and habits that outlive the next model
 
-Filter on the blog page with `/blog/?category=ai-era` or `/blog/?category=golang` (client-side filters work on the static GitHub Pages build). Legacy `?category=abductions` still resolves to the AI Era track.
+Filter on the blog page with `/blog/?category=ai-era`, `/blog/?category=golang`, or `/blog/?category=modern-ways` (client-side filters work on the static GitHub Pages build). Legacy `?category=abductions` still resolves to the AI Era track.
 
 ### Email subscribe (Buttondown)
 
@@ -62,7 +63,7 @@ Blog posts and `/blog/` include a Buttondown embed via `SubscribeBox`. The newsl
    title: "Your post title"
    description: "One-sentence summary for listings and RSS."
    pubDate: 2026-03-01
-   category: golang          # or: ai-era
+   category: golang          # or: ai-era | modern-ways
    tags: [concurrency, runtime]
    draft: false              # must be false (or omitted) to publish
    heroImage: /images/blog/sync-pool-gc-pressure/hero.png   # optional
@@ -101,7 +102,7 @@ Blog posts and `/blog/` include a Buttondown embed via `SubscribeBox`. The newsl
 | `description` | string | Required — used in cards, meta, RSS |
 | `pubDate` | date | Required |
 | `updatedDate` | date | Optional |
-| `category` | `ai-era` \| `golang` | Required — primary track |
+| `category` | `ai-era` \| `golang` \| `modern-ways` | Required — primary track |
 | `tags` | string[] | Optional |
 | `draft` | boolean | Default `false`; `true` excludes from site |
 | `heroImage` | string | Optional path under `public/` |

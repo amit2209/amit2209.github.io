@@ -32,6 +32,13 @@ export const blogTracks = [
     description:
       'Deep dives into Go internals, concurrency, packages, and control-plane engineering from production telecom systems.',
   },
+  {
+    id: 'modern-ways' as const,
+    label: 'Modern Ways of Working',
+    shortLabel: 'Modern Ways',
+    description:
+      'Plain-English guides to practical AI workflows — skills, agent loops, harnesses, and habits that outlive the next model.',
+  },
 ] as const;
 
 export type BlogCategory = (typeof blogTracks)[number]['id'];

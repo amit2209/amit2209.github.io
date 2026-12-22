@@ -19,15 +19,16 @@ const postsByTrack = Object.fromEntries(
 
 <BaseLayout
   title="Blog"
-  description="Engineering blog by Amit Verma — Surviving the AI Era and Golang Niche Findings."
+  description="Engineering blog by Amit Verma — Surviving the AI Era, Golang Niche Findings, and Modern Ways of Working."
 >
   <div class="container section" style="padding-top:2rem;">
     <div class="section__head">
       <p class="eyebrow">Engineering notes</p>
       <h1 style="font-size:clamp(2rem,4vw,2.8rem);margin-bottom:0.4rem;">Blog</h1>
       <p>
-        Two tracks: grounded essays for the AI era, and Go niche findings from control-plane and
-        microservices work. Filter by category, or subscribe via <a href="/rss.xml">RSS</a>.
+        Three tracks: grounded essays for the AI era, Go niche findings from control-plane and
+        microservices work, and practical modern AI workflows. Filter by category, or subscribe via
+        <a href="/rss.xml">RSS</a>.
       </p>
     </div>
 
@@ -124,11 +125,13 @@ const postsByTrack = Object.fromEntries(
   const labels: Record<string, string> = {
     'ai-era': 'Surviving the AI Era',
     golang: 'Golang Niche Findings',
+    'modern-ways': 'Modern Ways of Working',
   };
 
   function resolveCategory(raw: string | null): string {
     if (raw === 'abductions' || raw === 'ai-era') return 'ai-era';
     if (raw === 'golang') return 'golang';
+    if (raw === 'modern-ways') return 'modern-ways';
     return 'all';
   }
 
