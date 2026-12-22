@@ -750,6 +750,25 @@ html[data-theme='dark'] .astro-code {
   overflow-wrap: anywhere;
 }
 
+.prose hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Inline Markdown diagrams: crisp sizing + readable contrast on dark backgrounds */
+.prose img {
+  margin: 1.6rem 0 0.55rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #f4f6f8;
+}
+
+[data-theme='dark'] .prose img {
+  background: #e8eef4;
+  border-color: color-mix(in srgb, var(--line) 70%, #9aa7b5);
+}
+
 .post-origin {
   margin-top: 2rem;
   max-width: 46rem;
