@@ -5,6 +5,8 @@ pubDate: 2026-12-21
 category: golang
 tags: [concurrency, channels, pub-sub, ring-buffer, design, staff-engineering]
 draft: false
+heroImage: /images/blog/go-pubsub-ring-buffer/header.jpg
+heroImageAlt: "Header illustration for One Slow Consumer Shouldn't Freeze Everyone: Building a Pub/Sub Bus in Go, Part 1"
 ---
 
 *Part 1 of 2 · For senior and lead engineers moving toward staff · About a 9-minute read*
