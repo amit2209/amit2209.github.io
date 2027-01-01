@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const proofPosts = [
+  {
+    href: '/blog/go-pubsub-ring-buffer/',
+    title: 'Pub/sub ring buffer',
+    detail: 'One slow consumer must never block the publisher or starve the others.',
+  },
+  {
+    href: '/blog/go-southbound-policy-dispatcher/',
+    title: 'Southbound policy dispatcher',
+    detail: 'Per-switch FIFO order with a global worker bound — measured under a fake driver.',
+  },
+  {
+    href: '/blog/go-pubsub-ordering/',
+    title: 'Pub/sub ordering',
+    detail: 'When concurrent publishers invert Seq order, and how a per-topic lock closes the gap.',
+  },
+];
+
+const offers = [
+  {
+    title: 'Concurrency design review',
+    detail:
+      "I'll look at your event bus, your ordering bug, your deadlock — the places where goroutines, locks, and queues meet.",
+  },
+  {
+    title: 'Architecture review',
+    detail:
+      'Backend or network control-plane shape: per-key ordering, worker bounds, retries, shutdown, and the seams that keep tests honest.',
+  },
+  {
+    title: 'Code review of concurrent Go',
+    detail:
+      'Focused reads of concurrent Go: lock order, offer-vs-wait boundaries, allocation on the hot path, and lifecycle edges.',
+  },
+];
+---
+
+<BaseLayout
+  title="Work with me"
+  description="Advisory and design reviews for Go concurrency and backend or network control-plane systems — judgment backed by measured write-ups, not packaged content."
+>
+  <div class="container">
+    <section class="section" style="padding-top:2rem;" aria-labelledby="work-title">
+      <div class="section__head" style="max-width:42rem;">
+        <p class="eyebrow">Engagements</p>
+        <h1 id="work-title" style="font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:0.5rem;">
+          Work with me
+        </h1>
+        <p>
+          Content packaged as a product is easy to generate. What is harder to fake is applied judgment
+          that was measured. This site is a credential: a verifiable record of that work. Paid time is
+          for access to the judgment — advisory, design and code reviews, and planned office hours —
+          not for PDFs or courses.
+        </p>
+      </div>
+
+      <div class="highlight-grid" style="margin-top:0.5rem;">
+        {
+          offers.map((offer) => (
+            <article class="highlight">
+              <h3>{offer.title}</h3>
+              <p>{offer.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="proof-title">
+      <div class="section__head">
+        <p class="eyebrow">Proof of work</p>
+        <h2 id="proof-title">Evidence, not pitch decks</h2>
+        <p>
+          The Golang Niche Findings posts are lab reconstructions and benchmarks. Read them as the
+          sample: how I isolate a concurrency claim, run it, and report what broke.
+        </p>
+      </div>
+      <div class="quick-links">
+        {
+          proofPosts.map((post) => (
+            <a class="quick-link" href={post.href}>
+              <strong>{post.title}</strong>
+              <span>{post.detail}</span>
+            </a>
+          ))
+        }
+        <a class="quick-link" href="/blog/?category=golang">
+          <strong>All Golang Niche Findings</strong>
+          <span>Browse the full track for more measured write-ups.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-title">
+      <div class="section__head">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">How to get in touch</h2>
+        <p>
+          Reach out with a short note about the system and the question you want reviewed.
+        </p>
+      </div>
+      <div class="hero__actions" style="flex-wrap:wrap;">
+        <a class="btn btn--primary" href={`mailto:${site.email}`}>Email {site.email}</a>
+        <a
+          class="btn btn--outline"
+          href={site.links.linkedin}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          LinkedIn
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
