@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SubscribeBox from '../../components/SubscribeBox.astro';
+import EvidenceNote from '../../components/EvidenceNote.astro';
+import { golangEvidenceNotes } from '../../data/golangEvidence';
 import { categoryLabel, formatDate, readingTime } from '../../utils/blog';
 
 export async function getStaticPaths() {
@@ -15,6 +17,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const minutes = readingTime(post.body ?? '');
+const evidenceNote =
+  post.data.category === 'golang' ? golangEvidenceNotes[post.id] : undefined;
 ---
 
 <BaseLayout
@@ -55,6 +59,8 @@ const minutes = readingTime(post.body ?? '');
         </figure>
       )
     }
+
+    {evidenceNote && <EvidenceNote summary={evidenceNote} />}
 
     <div class="prose">
       <Content />

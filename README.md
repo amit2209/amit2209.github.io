@@ -33,6 +33,7 @@ Requires Node.js 22+.
 | `/resume` | Full resume (print / save PDF) |
 | `/blog` | Blog index with category filters |
 | `/blog/<slug>/` | Individual posts |
+| `/work-with-me` | Advisory and design / code reviews |
 | `/rss.xml` | RSS feed of published posts |
 
 ### Blog tracks

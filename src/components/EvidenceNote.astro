@@ -1,0 +1,46 @@
+---
+interface Props {
+  summary: string;
+}
+
+const { summary } = Astro.props;
+---
+
+<aside class="evidence-note" aria-labelledby="evidence-note-heading">
+  <p class="eyebrow" id="evidence-note-heading">Measured, not described</p>
+  <p class="evidence-note__body">{summary}</p>
+  <p class="evidence-note__cta">
+    These figures are from lab reconstructions and benchmarks, not production incidents.
+    {' '}
+    <a href="/work-with-me/">Work with me</a>
+    {' '}
+    if you want that kind of review on your system.
+  </p>
+</aside>
+
+<style>
+  .evidence-note {
+    margin: 0 0 1.75rem;
+    padding: 1.15rem 1.3rem;
+    border-left: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg-elevated));
+    border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: 46rem;
+  }
+
+  .evidence-note .eyebrow {
+    margin-bottom: 0.45rem;
+  }
+
+  .evidence-note__body {
+    margin: 0 0 0.65rem;
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+
+  .evidence-note__cta {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+</style>
